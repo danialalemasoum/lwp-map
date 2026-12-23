@@ -313,23 +313,23 @@
 var W=1600,H=1357,U='https://laplandwinterpark.com/wp-content/uploads/';
 var P=[
 {n:'1',x:[989, 274],name:'Reception & main entrance',cat:'info',d:'Start here. Check in, buy and book extra activities, ask anything.'},
-{n:'2',x:[862, 172],name:'Restaurant Hawu',cat:'eat',pink:1,d:'Lunch and dinner. The lunch buffet (12:00 – 16:00) is included with the pink wristband.'},
+{n:'2',x:[862, 172],name:'Restaurant Hawu',cat:'eat',pink:1,d:"Hawu's Arctic Buffet, daily 12:00 – 16:00. Included with the pink wristband. For everyone else it is available inside the restaurant for an extra fee, paid at the restaurant."},
 {n:'3',x:[700, 252],name:'Rovaniemi Sauna World',cat:'extra',img:U+'2026/04/rovaniemi-sauna-world-9788396.jpg.webp',d:'Ten saunas, 90 minutes. Not included in Area Ticket. Book at Reception.'},
 {n:'4',x:[564, 72],name:'Villas',cat:'stay',d:'Private villas for up to 6 guests.'},
 {n:'5',x:[312, 792],name:'Chalets',cat:'stay',d:'Cosy chalets for up to 4 guests.'},
-{n:'6',x:[574, 1183],name:'Activity house',cat:'info',d:'Start point for cross-country skiing, snowshoeing, ice skating, ice karting and mini snowmobiling.'},
+{n:'6',x:[574, 1183],name:'Activity house',cat:'info',d:'The place where you can book activities.'},
 {n:'7',x:[849, 301],name:'Forest path',cat:'free',d:'A quiet nature walk through the Arctic forest.'},
 {n:'8',x:[806, 247],name:'Kota Restaurant',cat:'eat',d:'Dinner by the open fire.'},
-{n:'9',x:[698, 400],name:'Reindeer pen',cat:'green',d:'Meet and feed our reindeer.'},
+{n:'9',x:[698, 400],name:'Reindeer pen',cat:'green',img:'https://danialalemasoum.github.io/lwp-map/reindeer.jpg',d:'Meet and feed our reindeer.'},
 {n:'10',x:[470, 712],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
 {n:'11',x:[967, 391],name:"Rovaniemi's longest sledding hill",cat:'green',d:'Sleds are included.'},
 {n:'12',x:[1206, 554],name:'Snowmobile safari',cat:'extra',d:'Guided snowmobile ride. Not included in Area Ticket. Book at Reception.'},
 {n:'13',x:[1400, 723],name:'Husky safari',cat:'extra',img:U+'2026/04/Arctic-Paws-2.5-km-Family-Friendly-Husky-Ride-at-Lapland-Winter-Park-scaled-1.webp',d:'Husky sleigh ride. Not included in Area Ticket. Book at Reception.'},
-{n:'14',x:[1057, 866],name:'Cross-country skiing',cat:'green',d:'Skis, boots and poles included. Pick up gear at the Activity house (6).'},
+{n:'14',x:[1057, 866],name:'Cross-country skiing',cat:'green',d:'Skis, boots and poles included.'},
 {n:'15',x:[767, 848],name:'Mini snowmobiles',cat:'extra',d:'For kids 115 – 160 cm. Not included in Area Ticket. Book at Reception.'},
 {n:'16',x:[808, 966],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
 {n:'17',x:[440, 908],name:'Ice karting',cat:'extra',img:U+'2026/04/ice-karting-3924814.jpg.webp',d:'Minimum height 150 cm. Not included in Area Ticket. Book at Reception.'},
-{n:'18',x:[383, 1066],name:'Ice skating',cat:'green',d:'Skates are included. Pick them up at the Activity house (6).'},
+{n:'18',x:[383, 1066],name:'Ice skating',cat:'green',d:'Skates are included.'},
 {n:'19',x:[332, 1213],name:'Reindeer sleigh ride',cat:'extra',pink:1,d:'500 m ride, runs non-stop 11:00 – 17:00, no booking needed. Included with the pink wristband.'}
 ];
 var HUTS=[[753, 447], [459, 653], [553, 835], [320, 1122]];
@@ -339,7 +339,7 @@ function $(i){return document.getElementById('lwpm-'+i)}
 function place(el,x,y){el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%'}
 function mk(label,cls,x,y,aria,fn){var b=document.createElement('button');b.type='button';b.className='pin '+cls;b.textContent=label;b.setAttribute('aria-label',aria);place(b,x,y);b.onclick=fn;stage.appendChild(b);return b}
 P.forEach(function(p){var b=mk(p.n,p.cat==='green'?'green':(p.pink?'pink':''),p.x[0],p.x[1],p.name,function(){show(p,b)});pins.push([p,b])});
-HUTS.forEach(function(h){var p={n:'🔥',name:'Kota hut',cat:'green',img:U+'2026/06/area-ticket-2166248-rajattu.jpg.webp',d:'Warm up by the fire. Free for everyone with the green wristband.'};var b=mk('🔥','green',h[0],h[1],'Kota hut',function(){show(p,b)});pins.push([p,b])});
+HUTS.forEach(function(h){var p={n:'🔥',name:'Kota hut',cat:'green',img:'https://danialalemasoum.github.io/lwp-map/kota.jpg',d:'Warm up by the fire. Free for everyone with the green wristband.'};var b=mk('🔥','green',h[0],h[1],'Kota hut',function(){show(p,b)});pins.push([p,b])});
 function show(p,b){
   pins.forEach(function(x){x[1].classList.remove('sel')});b.classList.add('sel');
   $('num').textContent=p.n;$('name').textContent=p.name;$('desc').textContent=p.d;
@@ -352,6 +352,7 @@ function show(p,b){
   if(p.cat==='extra'&&!p.pink)add('e','Extra · ask at Reception');
   if(p.cat==='extra'&&p.pink)add('e','Extra for green wristband');
   if(p.cat==='stay')add('e','Accommodation');
+  if(p.n==='2')add('e','Others: pay at the restaurant');
   card.classList.add('open');
   card.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
