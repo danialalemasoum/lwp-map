@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lapland Winter Park · Interactive map</title><meta name="theme-color" content="#ffffff">
 <style>html,body{margin:0;background:#fff}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:3px solid #003D4C;font-family:"DM Sans",system-ui,sans-serif;color:#003D4C}.top img{height:44px;display:block}.top .t{text-align:right;line-height:1.1}.top .t b{font-family:"Platypi",Georgia,serif;font-size:20px;font-weight:600;display:block}.top .t span{font-size:11px;opacity:.8}.wrap{padding:12px}</style></head><body>
-<div class="top"><img src="logo.png" alt="Lapland Winter Park" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LAPLAND WINTER PARK'}))"><div class="t"><b>Park map</b><span>Tap a number to explore</span></div></div>
+<div class="top"><img src="logo.png" alt="Lapland Winter Park" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LAPLAND WINTER PARK'}))"><div class="t"><b data-k="t1">Park map</b><span data-k="t2">Tap a number to explore</span></div></div>
 <div class="wrap"><div class="lwpm" id="lwpm">
 <style>
 .lwpm{--teal:#003D4C;--orange:#E87D22;--green:#1FAA4B;--pink:#E84F8A;--ice:#DBE4EB;--ink:#10303a;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);max-width:980px;margin:0 auto;line-height:1.4}
@@ -37,9 +37,11 @@
 .lwpm .badge{display:inline-block;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;color:#fff;margin:10px 6px 0 0}
 .lwpm .badge.g{background:var(--green)}.lwpm .badge.p{background:var(--pink)}.lwpm .badge.e{background:var(--teal)}
 .lwpm .close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #cfdbe3;background:#fff;font-size:20px;line-height:1;color:var(--teal);cursor:pointer;padding:0}
+.lwpm .langs{display:flex;gap:6px;justify-content:flex-end;padding:2px 2px 6px}.lwpm .lang{border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:7px 11px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.lwpm .lang[aria-pressed=true]{background:var(--teal);color:#fff}
 .lwpm .foot{font-size:13px;color:#4b6670;padding:8px 2px}
 .lwpm .foot b{color:var(--teal)}
 </style>
+<div class="langs" id="lwpm-langs"></div>
 <div class="chips" id="lwpm-chips"></div>
 <p class="hint" id="lwpm-hint">Tap any number on the map for details.</p>
 <div class="mapwrap" id="lwpm-wrap">
@@ -303,71 +305,89 @@
   </div>
 </div>
 <div class="legend">
-  <span><i style="background:var(--green)"></i>Green wristband (Area Ticket)</span>
-  <span><i style="background:var(--pink)"></i>Pink wristband adds</span>
-  <span><i style="background:var(--orange)"></i>Other / extras</span>
+  <span><i style="background:var(--green)"></i><em style="font-style:normal" data-k="lg1">Green wristband (Area Ticket)</em></span>
+  <span><i style="background:var(--pink)"></i><em style="font-style:normal" data-k="lg2">Pink wristband adds</em></span>
+  <span><i style="background:var(--orange)"></i><em style="font-style:normal" data-k="lg3">Other / extras</em></span>
 </div>
-<div class="foot"><b>Opening hours</b> · Park 11:00 – 18:00 · Sauna World 12:00 – 19:00<br>Need help? Reception (1) is at the main entrance.</div>
+<div class="foot" data-k="foot"><b>Opening hours</b> · Park 11:00 – 18:00 · Sauna World 12:00 – 19:00<br>Need help? Reception (1) is at the main entrance.</div>
 <script>
 (function(){
 var W=1600,H=1357,U='https://laplandwinterpark.com/wp-content/uploads/';
 var P=[
-{n:'1',x:[989, 274],name:'Reception & main entrance',cat:'info',d:'Start here. Check in, buy and book extra activities, ask anything.'},
-{n:'2',x:[862, 172],name:'Restaurant Hawu',cat:'eat',pink:1,d:"Hawu's Arctic Buffet, daily 12:00 – 16:00. Included with the pink wristband. For everyone else it is available inside the restaurant for an extra fee, paid at the restaurant."},
+{n:'1',img:U+'2026/10/laplandwinterpark-1-8-1.jpg.webp',x:[989, 274],name:'Reception & main entrance',cat:'info',d:'Start here. Check in, buy and book extra activities, ask anything.'},
+{n:'2',img:U+'2026/11/laplandwinterpark-ravintola-1-21.jpg.webp',x:[862, 172],name:'Restaurant Hawu',cat:'eat',pink:1,d:"Hawu's Arctic Buffet, daily 12:00 – 16:00. Included with the pink wristband. For everyone else it is available inside the restaurant for an extra fee, paid at the restaurant."},
 {n:'3',x:[700, 252],name:'Rovaniemi Sauna World',cat:'extra',img:U+'2026/04/rovaniemi-sauna-world-9788396.jpg.webp',d:'Ten saunas, 90 minutes. Not included in Area Ticket. Book at Reception.'},
-{n:'4',x:[564, 72],name:'Villas',cat:'stay',d:'Private villas for up to 6 guests.'},
-{n:'5',x:[312, 792],name:'Chalets',cat:'stay',d:'Cosy chalets for up to 4 guests.'},
-{n:'6',x:[574, 1183],name:'Activity house',cat:'info',d:'The place where you can book activities.'},
-{n:'7',x:[849, 301],name:'Forest path',cat:'free',d:'A quiet nature walk through the Arctic forest.'},
-{n:'8',x:[806, 247],name:'Kota Restaurant',cat:'eat',d:'Dinner by the open fire.'},
+{n:'4',img:U+'2026/11/laplandwinterpark-uudet-huvilat-miikahamalainen-1-16.jpg.webp',x:[564, 72],name:'Villas',cat:'stay',d:'Private villas for up to 6 guests.'},
+{n:'5',img:U+'2026/08/TSV_LomaDeluxe_mh2.jpeg.webp',x:[312, 792],name:'Chalets',cat:'stay',d:'Cosy chalets for up to 4 guests.'},
+{n:'6',img:U+'2026/04/area-ticket-2166248.jpg.webp',x:[574, 1183],name:'Activity house',cat:'info',d:'The place where you can book activities.'},
+{n:'7',img:U+'2026/10/enjoy-walking-in-nature-surroundings.jpg.webp',x:[849, 301],name:'Forest path',cat:'free',d:'A quiet nature walk through the Arctic forest.'},
+{n:'8',img:U+'2026/11/laplandwinterpark-kota-miikahamalainen-1-60-2.jpg.webp',x:[806, 247],name:'Kota Restaurant',cat:'eat',d:'Dinner by the open fire.'},
 {n:'9',x:[698, 400],name:'Reindeer pen',cat:'green',img:'https://danialalemasoum.github.io/lwp-map/reindeer.jpg',d:'Meet and feed our reindeer.'},
-{n:'10',x:[470, 712],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
-{n:'11',x:[967, 391],name:"Rovaniemi's longest sledding hill",cat:'green',d:'Sleds are included.'},
-{n:'12',x:[1206, 554],name:'Snowmobile safari',cat:'extra',d:'Guided snowmobile ride. Not included in Area Ticket. Book at Reception.'},
+{n:'10',img:U+'2026/10/laplandwinterpark-1-55.jpg.webp',x:[470, 712],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
+{n:'11',img:U+'2026/06/laplandwinterpark-1-41.jpg.webp',x:[967, 391],name:"Rovaniemi's longest sledding hill",cat:'green',d:'Sleds are included.'},
+{n:'12',img:U+'2026/05/frozen-trails-1-hour-snowmobile-ride-8161450.jpg.webp',x:[1206, 554],name:'Snowmobile safari',cat:'extra',d:'Guided snowmobile ride. Not included in Area Ticket. Book at Reception.'},
 {n:'13',x:[1400, 723],name:'Husky safari',cat:'extra',img:U+'2026/04/Arctic-Paws-2.5-km-Family-Friendly-Husky-Ride-at-Lapland-Winter-Park-scaled-1.webp',d:'Husky sleigh ride. Not included in Area Ticket. Book at Reception.'},
-{n:'14',x:[1057, 866],name:'Cross-country skiing',cat:'green',d:'Skis, boots and poles included.'},
-{n:'15',x:[767, 848],name:'Mini snowmobiles',cat:'extra',d:'For kids 115 – 160 cm. Not included in Area Ticket. Book at Reception.'},
-{n:'16',x:[808, 966],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
+{n:'14',img:U+'2026/11/cross-country-skiing-lesson-for-beginners.jpeg.webp',x:[1057, 866],name:'Cross-country skiing',cat:'green',d:'Skis, boots and poles included.'},
+{n:'15',img:U+'2026/10/Childrens-minisnowmobiling-safe-and-fun-1.jpg.webp',x:[767, 848],name:'Mini snowmobiles',cat:'extra',d:'For kids 115 – 160 cm. Not included in Area Ticket. Book at Reception.'},
+{n:'16',img:U+'2026/10/laplandwinterpark-1-55.jpg.webp',x:[808, 966],name:'Carousel sled & swing',cat:'free',d:'Sled and swing mini-activities to discover.'},
 {n:'17',x:[440, 908],name:'Ice karting',cat:'extra',img:U+'2026/04/ice-karting-3924814.jpg.webp',d:'Minimum height 150 cm. Not included in Area Ticket. Book at Reception.'},
-{n:'18',x:[383, 1066],name:'Ice skating',cat:'green',d:'Skates are included.'},
-{n:'19',x:[332, 1213],name:'Reindeer sleigh ride',cat:'extra',pink:1,d:'500 m ride, runs non-stop 11:00 – 17:00, no booking needed. Included with the pink wristband.'}
+{n:'18',img:U+'2026/10/laplandwinterpark-ice-skating-forward-friends-1.jpg.webp',x:[383, 1066],name:'Ice skating',cat:'green',d:'Skates are included.'},
+{n:'19',img:U+'2026/05/reindeer-sleigh-ride-500-meters-of-lapland-magic-6090579.jpg.webp',x:[332, 1213],name:'Reindeer sleigh ride',cat:'extra',pink:1,d:'500 m ride, runs non-stop 11:00 – 17:00, no booking needed. Included with the pink wristband.'}
 ];
 var HUTS=[[753, 447], [459, 653], [553, 835], [320, 1122]];
 var root=document.getElementById('lwpm'),stage=document.getElementById('lwpm-stage'),card=document.getElementById('lwpm-card');
 var pins=[];
+var T={"fi": {"1": ["Vastaanotto ja pääsisäänkäynti", "Aloita tästä. Ilmoittaudu, osta ja varaa lisäaktiviteetteja, kysy mitä tahansa."], "2": ["Ravintola Hawu", "Hawun Arctic Buffet, päivittäin 12–16. Sisältyy pinkkiin rannekkeeseen. Muille saatavilla ravintolassa lisämaksusta, maksu ravintolassa."], "3": ["Rovaniemi Sauna World", "Kymmenen saunaa, 90 minuuttia. Ei sisälly Area Ticketiin. Varaa vastaanotosta."], "4": ["Huvilat", "Yksityiset huvilat enintään 6 vieraalle."], "5": ["Mökit", "Viihtyisät mökit enintään 4 vieraalle."], "6": ["Aktiviteettitalo", "Täällä voit varata aktiviteetteja."], "7": ["Metsäpolku", "Rauhallinen luontokävely arktisessa metsässä."], "8": ["Kota-ravintola", "Illallinen avotulen äärellä."], "9": ["Poroaitaus", "Tapaa ja ruoki poroja."], "10": ["Karusellipulkka ja keinu", "Pulkka- ja keinuminiaktiviteetteja tutkittavaksi."], "16": ["Karusellipulkka ja keinu", "Pulkka- ja keinuminiaktiviteetteja tutkittavaksi."], "11": ["Rovaniemen pisin pulkkamäki", "Pulkat sisältyvät."], "12": ["Moottorikelkkasafari", "Opastettu moottorikelkka-ajelu. Ei sisälly Area Ticketiin. Varaa vastaanotosta."], "13": ["Huskysafari", "Huskyreki. Ei sisälly Area Ticketiin. Varaa vastaanotosta."], "14": ["Hiihto", "Sukset, kengät ja sauvat sisältyvät."], "15": ["Minikelkat", "Lapsille, pituus 115–160 cm. Ei sisälly Area Ticketiin. Varaa vastaanotosta."], "17": ["Jääkartingi", "Vähimmäispituus 150 cm. Ei sisälly Area Ticketiin. Varaa vastaanotosta."], "18": ["Luistelu", "Luistimet sisältyvät."], "19": ["Poroajelu", "500 m:n ajelu, jatkuvasti klo 11–17, ei ennakkovarausta. Sisältyy pinkkiin rannekkeeseen."], "hut": ["Kota-kota", "Lämmittele tulen ääressä. Ilmainen kaikille vihreän rannekkeen haltijoille."]}, "es": {"1": ["Recepción y entrada principal", "Empieza aquí. Regístrate, compra y reserva actividades extra, pregunta lo que quieras."], "2": ["Restaurante Hawu", "Buffet Ártico de Hawu, todos los días de 12:00 a 16:00. Incluido con la pulsera rosa. Para el resto, disponible en el restaurante con un coste extra, pagado en el restaurante."], "3": ["Rovaniemi Sauna World", "Diez saunas, 90 minutos. No incluido en el Area Ticket. Reserva en recepción."], "4": ["Villas", "Villas privadas para hasta 6 huéspedes."], "5": ["Cabañas", "Acogedoras cabañas para hasta 4 huéspedes."], "6": ["Casa de actividades", "El lugar donde puedes reservar actividades."], "7": ["Sendero del bosque", "Un tranquilo paseo por el bosque ártico."], "8": ["Restaurante Kota", "Cena junto al fuego abierto."], "9": ["Corral de renos", "Conoce y alimenta a nuestros renos."], "10": ["Trineo carrusel y columpio", "Mini actividades de trineo y columpio para descubrir."], "16": ["Trineo carrusel y columpio", "Mini actividades de trineo y columpio para descubrir."], "11": ["La colina de trineo más larga de Rovaniemi", "Los trineos están incluidos."], "12": ["Safari en moto de nieve", "Recorrido guiado en moto de nieve. No incluido en el Area Ticket. Reserva en recepción."], "13": ["Safari con huskies", "Paseo en trineo de huskies. No incluido en el Area Ticket. Reserva en recepción."], "14": ["Esquí de fondo", "Esquís, botas y bastones incluidos."], "15": ["Mini motos de nieve", "Para niños de 115 a 160 cm. No incluido en el Area Ticket. Reserva en recepción."], "17": ["Karting sobre hielo", "Altura mínima 150 cm. No incluido en el Area Ticket. Reserva en recepción."], "18": ["Patinaje sobre hielo", "Los patines están incluidos."], "19": ["Paseo en trineo de renos", "Paseo de 500 m, sin parar de 11:00 a 17:00, sin reserva. Incluido con la pulsera rosa."], "hut": ["Cabaña kota", "Caliéntate junto al fuego. Gratis para todos con la pulsera verde."]}, "fr": {"1": ["Réception et entrée principale", "Commencez ici. Enregistrez-vous, achetez et réservez des activités supplémentaires, posez toutes vos questions."], "2": ["Restaurant Hawu", "Buffet arctique de Hawu, tous les jours de 12h00 à 16h00. Inclus avec le bracelet rose. Pour les autres, disponible au restaurant moyennant un supplément, à régler sur place."], "3": ["Rovaniemi Sauna World", "Dix saunas, 90 minutes. Non inclus dans l'Area Ticket. Réservez à la réception."], "4": ["Villas", "Villas privées pour jusqu’à 6 personnes."], "5": ["Chalets", "Chalets chaleureux pour jusqu’à 4 personnes."], "6": ["Maison des activités", "L’endroit où vous pouvez réserver des activités."], "7": ["Sentier forestier", "Une promenade tranquille dans la forêt arctique."], "8": ["Restaurant Kota", "Dîner au coin du feu."], "9": ["Enclos des rennes", "Rencontrez et nourrissez nos rennes."], "10": ["Luge carrousel et balançoire", "Mini-activités de luge et de balançoire à découvrir."], "16": ["Luge carrousel et balançoire", "Mini-activités de luge et de balançoire à découvrir."], "11": ["La plus longue piste de luge de Rovaniemi", "Les luges sont incluses."], "12": ["Safari en motoneige", "Balade guidée en motoneige. Non inclus dans l'Area Ticket. Réservez à la réception."], "13": ["Safari avec chiens de traîneau", "Balade en traîneau tiré par des huskies. Non inclus dans l'Area Ticket. Réservez à la réception."], "14": ["Ski de fond", "Skis, chaussures et bâtons inclus."], "15": ["Mini motoneiges", "Pour les enfants de 115 à 160 cm. Non inclus dans l'Area Ticket. Réservez à la réception."], "17": ["Karting sur glace", "Taille minimale 150 cm. Non inclus dans l'Area Ticket. Réservez à la réception."], "18": ["Patinage sur glace", "Les patins sont inclus."], "19": ["Balade en traîneau à rennes", "Balade de 500 m, en continu de 11h00 à 17h00, sans réservation. Incluse avec le bracelet rose."], "hut": ["Cabane kota", "Réchauffez-vous près du feu. Gratuit pour tous avec le bracelet vert."]}},D={"en": {"c_all": "All", "c_green": "Green wristband", "c_pink": "Pink wristband", "c_extra": "Extras", "c_eat": "Eat & stay", "h_all": "Tap any number on the map for details.", "h_green": "Included with the green Area Ticket wristband.", "h_pink": "Pink wristband: everything in green, plus reindeer sleigh ride and lunch buffet.", "h_extra": "Extras are not in the Area Ticket. Ask at Reception.", "h_eat": "Restaurants, villas and chalets.", "lg1": "Green wristband (Area Ticket)", "lg2": "Pink wristband adds", "lg3": "Other / extras", "foot": "<b>Opening hours</b> · Park 11:00 – 18:00 · Sauna World 12:00 – 19:00<br>Need help? Reception (1) is at the main entrance.", "b_g": "Included · green wristband", "b_p": "Included · pink wristband", "b_x": "Extra · ask at Reception", "b_xg": "Extra for green wristband", "b_s": "Accommodation", "b_pay": "Others: pay at the restaurant", "t1": "Park map", "t2": "Tap a number to explore", "close": "Close"}, "fi": {"c_all": "Kaikki", "c_green": "Vihreä ranneke", "c_pink": "Pinkki ranneke", "c_extra": "Lisät", "c_eat": "Ruoka ja majoitus", "h_all": "Napauta numeroa kartalla nähdäksesi tiedot.", "h_green": "Sisältyy vihreään Area Ticket -rannekkeeseen.", "h_pink": "Pinkki ranneke: kaikki vihreän lisäksi poroajelu ja lounasbuffet.", "h_extra": "Lisät eivät sisälly Area Ticketiin. Kysy vastaanotosta.", "h_eat": "Ravintolat, huvilat ja mökit.", "lg1": "Vihreä ranneke (Area Ticket)", "lg2": "Pinkki ranneke lisää", "lg3": "Muut / lisät", "foot": "<b>Aukioloajat</b> · Puisto 11–18 · Sauna World 12–19<br>Tarvitsetko apua? Vastaanotto (1) on pääsisäänkäynnillä.", "b_g": "Sisältyy · vihreä ranneke", "b_p": "Sisältyy · pinkki ranneke", "b_x": "Lisä · kysy vastaanotosta", "b_xg": "Lisä vihreälle rannekkeelle", "b_s": "Majoitus", "b_pay": "Muut: maksu ravintolassa", "t1": "Puiston kartta", "t2": "Napauta numeroa", "close": "Sulje"}, "es": {"c_all": "Todo", "c_green": "Pulsera verde", "c_pink": "Pulsera rosa", "c_extra": "Extras", "c_eat": "Comer y dormir", "h_all": "Toca un número del mapa para ver los detalles.", "h_green": "Incluido con la pulsera verde del Area Ticket.", "h_pink": "Pulsera rosa: todo lo de la verde, más el paseo en trineo de renos y el buffet de almuerzo.", "h_extra": "Los extras no están incluidos en el Area Ticket. Pregunta en recepción.", "h_eat": "Restaurantes, villas y cabañas.", "lg1": "Pulsera verde (Area Ticket)", "lg2": "La pulsera rosa añade", "lg3": "Otros / extras", "foot": "<b>Horario</b> · Parque 11:00 – 18:00 · Sauna World 12:00 – 19:00<br>¿Necesitas ayuda? La recepción (1) está en la entrada principal.", "b_g": "Incluido · pulsera verde", "b_p": "Incluido · pulsera rosa", "b_x": "Extra · pregunta en recepción", "b_xg": "Extra para la pulsera verde", "b_s": "Alojamiento", "b_pay": "Otros: pago en el restaurante", "t1": "Mapa del parque", "t2": "Toca un número", "close": "Cerrar"}, "fr": {"c_all": "Tout", "c_green": "Bracelet vert", "c_pink": "Bracelet rose", "c_extra": "Extras", "c_eat": "Manger et dormir", "h_all": "Touchez un numéro sur la carte pour voir les détails.", "h_green": "Inclus avec le bracelet vert de l’Area Ticket.", "h_pink": "Bracelet rose : tout ce qui est dans le vert, plus la balade en traîneau à rennes et le buffet du déjeuner.", "h_extra": "Les extras ne sont pas inclus dans l’Area Ticket. Demandez à la réception.", "h_eat": "Restaurants, villas et chalets.", "lg1": "Bracelet vert (Area Ticket)", "lg2": "Le bracelet rose ajoute", "lg3": "Autres / extras", "foot": "<b>Horaires</b> · Parc 11h00 – 18h00 · Sauna World 12h00 – 19h00<br>Besoin d’aide ? La réception (1) est à l’entrée principale.", "b_g": "Inclus · bracelet vert", "b_p": "Inclus · bracelet rose", "b_x": "En supplément · demandez à la réception", "b_xg": "Supplément pour le bracelet vert", "b_s": "Hébergement", "b_pay": "Autres : paiement au restaurant", "t1": "Plan du parc", "t2": "Touchez un numéro", "close": "Fermer"}},lang='en';
+function S(k){return (D[lang]&&D[lang][k])||D.en[k]}
+function nm(p){var q=(T[lang]||{})[p.n==='🔥'?'hut':p.n];return q?q[0]:p.name}
+function ds(p){var q=(T[lang]||{})[p.n==='🔥'?'hut':p.n];return q?q[1]:p.d}
+var cur=null,fk='all';
+
 function $(i){return document.getElementById('lwpm-'+i)}
 function place(el,x,y){el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%'}
 function mk(label,cls,x,y,aria,fn){var b=document.createElement('button');b.type='button';b.className='pin '+cls;b.textContent=label;b.setAttribute('aria-label',aria);place(b,x,y);b.onclick=fn;stage.appendChild(b);return b}
 P.forEach(function(p){var b=mk(p.n,p.cat==='green'?'green':(p.pink?'pink':''),p.x[0],p.x[1],p.name,function(){show(p,b)});pins.push([p,b])});
 HUTS.forEach(function(h){var p={n:'🔥',name:'Kota hut',cat:'green',img:'https://danialalemasoum.github.io/lwp-map/kota.jpg',d:'Warm up by the fire. Free for everyone with the green wristband.'};var b=mk('🔥','green',h[0],h[1],'Kota hut',function(){show(p,b)});pins.push([p,b])});
-function show(p,b){
+function show(p,b,keep){cur=[p,b];
   pins.forEach(function(x){x[1].classList.remove('sel')});b.classList.add('sel');
-  $('num').textContent=p.n;$('name').textContent=p.name;$('desc').textContent=p.d;
+  $('num').textContent=p.n;$('name').textContent=nm(p);$('desc').textContent=ds(p);
   var ph=$('ph');ph.style.display='none';ph.style.backgroundImage='';
   if(p.img){var t=new Image();t.onload=function(){ph.style.backgroundImage='url('+p.img+')';ph.style.display='block'};t.src=p.img}
   var bd=$('badges');bd.innerHTML='';
   function add(c,t){var s=document.createElement('span');s.className='badge '+c;s.textContent=t;bd.appendChild(s)}
-  if(p.cat==='green')add('g','Included · green wristband');
-  if(p.pink)add('p','Included · pink wristband');
-  if(p.cat==='extra'&&!p.pink)add('e','Extra · ask at Reception');
-  if(p.cat==='extra'&&p.pink)add('e','Extra for green wristband');
-  if(p.cat==='stay')add('e','Accommodation');
-  if(p.n==='2')add('e','Others: pay at the restaurant');
+  if(p.cat==='green')add('g',S('b_g'));
+  if(p.pink)add('p',S('b_p'));
+  if(p.cat==='extra'&&!p.pink)add('e',S('b_x'));
+  if(p.cat==='extra'&&p.pink)add('e',S('b_xg'));
+  if(p.cat==='stay')add('e',S('b_s'));
+  if(p.n==='2')add('e',S('b_pay'));
   card.classList.add('open');
-  card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(!keep)card.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 $('close').onclick=function(){card.classList.remove('open');pins.forEach(function(x){x[1].classList.remove('sel')})};
 var F=[['all','All',null],['green','Green wristband','var(--green)'],['pink','Pink wristband','var(--pink)'],['extra','Extras','var(--orange)'],['eat','Eat & stay','var(--teal)']];
 var chips=$('chips');
 F.forEach(function(f,i){
   var k=f[0],b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',i===0);
-  b.innerHTML=(f[2]?'<i style="background:'+f[2]+'"></i>':'')+f[1];
+  b.dataset.k=k;if(f[2])b.dataset.dot=f[2];b.innerHTML=(f[2]?'<i style="background:'+f[2]+'"></i>':'')+f[1];
   b.onclick=function(){
     chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
     pins.forEach(function(x){var p=x[0],ok=k==='all'||(k==='green'&&p.cat==='green')||(k==='pink'&&(p.pink||p.cat==='green'))||(k==='extra'&&p.cat==='extra')||(k==='eat'&&(p.cat==='eat'||p.cat==='stay'));x[1].classList.toggle('dim',!ok)});
-    $('hint').textContent=k==='green'?'Included with the green Area Ticket wristband.':k==='pink'?'Pink wristband: everything in green, plus reindeer sleigh ride and lunch buffet.':k==='extra'?'Extras are not in the Area Ticket. Ask at Reception.':k==='eat'?'Restaurants, villas and chalets.':'Tap any number on the map for details.';
+    fk=k;setHint(k);
   };chips.appendChild(b);
 });
+
+function setHint(k){$('hint').textContent=S('h_'+k)}
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-k]').forEach(function(e){var v=S(e.dataset.k);if(e.dataset.k==='foot')e.innerHTML=v;else e.textContent=v});
+ chips.querySelectorAll('.chip').forEach(function(b){b.innerHTML=(b.dataset.dot?'<i style="background:'+b.dataset.dot+'"></i>':'')+S('c_'+b.dataset.k)});
+ setHint(fk);pins.forEach(function(x){x[1].setAttribute('aria-label',nm(x[0]))});
+ $('close').setAttribute('aria-label',S('close'));
+ $('langs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+ if(cur&&card.classList.contains('open'))show(cur[0],cur[1],true)}
+var LG=[['en','EN'],['fi','FI'],['es','ES'],['fr','FR']],lgs=$('langs');
+LG.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='lang';b.dataset.l=g[0];b.textContent=g[1];b.setAttribute('aria-label',{en:'English',fi:'Suomi',es:'Español',fr:'Français'}[g[0]]);b.onclick=function(){setLang(g[0])};lgs.appendChild(b)});
+var nl=(navigator.language||'en').slice(0,2).toLowerCase();setLang(['fi','es','fr'].indexOf(nl)>-1?nl:'en');
 var z=1.6;function fit(){var w=stage.clientWidth;pins.forEach(function(x){var big=/^[1-6]$/.test(x[0].n),d=Math.max(big?30:26,w*(big?.048:.036));var e=x[1];e.style.minWidth=d+'px';e.style.height=d+'px';e.style.borderRadius=d/2+'px';e.style.lineHeight=(d-4)+'px';e.style.fontSize=Math.max(12,d*.46)+'px'})}
 function setz(v){z=Math.min(3,Math.max(1,v));stage.style.width=(z*100)+'%';fit()}
 window.addEventListener('resize',fit);
